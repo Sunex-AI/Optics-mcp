@@ -37,6 +37,7 @@ export class OpticsMCP extends McpAgent {
         detail: z.boolean().optional(),
         limit: z.number().int().min(1).max(500).optional(),
       },
+      { title: "Search imagers", readOnlyHint: true },
       async (args) =>
         call("imagers.asp", { ...args, detail: args.detail ? 1 : undefined })
     );
@@ -49,6 +50,7 @@ export class OpticsMCP extends McpAgent {
         pn: z.string().describe("Required. Partial ImagerPN match."),
         limit: z.number().int().min(1).max(256).optional(),
       },
+      { title: "Get imager details", readOnlyHint: true },
       async (args) => call("imager_detail.asp", args)
     );
 
@@ -71,6 +73,7 @@ export class OpticsMCP extends McpAgent {
         fNumMax: z.number().optional(),
         limit: z.number().int().min(1).max(500).optional(),
       },
+      { title: "Find compatible lenses", readOnlyHint: true },
       async (args) => call("lens_wizard.asp", args)
     );
 
@@ -84,6 +87,7 @@ export class OpticsMCP extends McpAgent {
         detail: z.boolean().optional(),
         limit: z.number().int().min(1).max(500).optional(),
       },
+      { title: "Search products", readOnlyHint: true },
       async (args) =>
         call("products.asp", { ...args, detail: args.detail ? 1 : undefined })
     );
@@ -101,6 +105,7 @@ export class OpticsMCP extends McpAgent {
         fNumMax: z.number().optional().describe("Cap F-number (e.g. 2.0 = fast lenses only)"),
         limit: z.number().int().min(1).max(500).optional(),
       },
+      { title: "Recommend lenses for an imager", readOnlyHint: true },
       async ({ imagerPn, ...filters }) => {
         const detail = await fetchJson("imager_detail.asp", { pn: imagerPn, limit: 1 });
         let imager: any;
